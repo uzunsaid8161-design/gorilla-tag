@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banana Tag VR</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/addons/"}}</script>
+</head>
+<body>
+<div id="hud" hidden><div id="status"></div><div id="board"></div><button id="menuBtn">Menü (Esc)</button></div>
+<div id="loading">Der Wald wächst…</div>
+<div id="menu">
+  <h1>🦍 Banana Tag VR</h1>
+  <nav>
+    <button data-tab="play" class="on">Play</button><button data-tab="lobby">Lobby</button>
+    <button data-tab="shop">Shop</button><button data-tab="settings">Einstellungen</button>
+  </nav>
+  <section id="play">
+    <label>Name <input id="name" maxlength="16" placeholder="Dein Affenname"></label>
+    <button id="playBtn" class="big">▶ Play (Schnellspiel)</button>
+    <button id="vrBtn" class="big" disabled>VR wird geprüft…</button>
+    <p id="msg"></p>
+    <p class="hint">VR: Mit den Händen abstoßen · Grip = klettern · Stick = drehen · B/Y = Menü<br>
+    Flachbild: WASD · Leertaste springen · Shift klettern · Klick = Maus fangen</p>
+  </section>
+  <section id="lobby" hidden>
+    <div class="row"><input id="code" maxlength="8" placeholder="Lobby-Code"><button id="joinBtn">Beitreten / erstellen</button></div>
+    <label><input type="checkbox" id="priv"> neue Lobby privat</label>
+    <div class="row"><button id="startBtn">Infection starten</button><button id="leaveBtn">Verlassen</button></div>
+    <div id="roomInfo"></div>
+    <h3>Offene Lobbys</h3><div id="rooms"></div>
+  </section>
+  <section id="shop" hidden><p>🍌 <b id="bananas">0</b> Bananen – verdienst du durch Punkte und versteckte goldene Bananen.</p><div id="items"></div></section>
+  <section id="settings" hidden>
+    <label>Grafik <select data-set="gfx"><option value="auto">Automatisch</option><option value="low">Niedrig (Quest)</option><option value="medium">Mittel</option><option value="high">Hoch</option><option value="ultra">Ultra (starker PC)</option></select></label>
+    <label>Tageszeit <select data-set="tod"><option value="cycle">Tag-Nacht-Wechsel</option><option value="morning">Morgen</option><option value="noon">Mittag</option><option value="evening">Sonnenuntergang</option><option value="night">Nacht</option></select></label>
+    <label>Musik <input type="range" data-set="music" min="0" max="1" step="0.1"></label>
+    <label>Effekte <input type="range" data-set="sfx" min="0" max="1" step="0.1"></label>
+    <label>Drehen <select data-set="turn"><option value="snap">Snap 45°</option><option value="smooth">Fließend</option><option value="off">Aus</option></select></label>
+    <label>Armlänge <input type="range" data-set="arm" min="0.9" max="1.6" step="0.05"></label>
+    <label>VR-Auflösung <select data-set="res"><option value="0.8">Leistung</option><option value="1">Normal</option><option value="1.2">Scharf</option></select></label>
+    <label><input type="checkbox" data-set="shadows"> Schatten</label>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
